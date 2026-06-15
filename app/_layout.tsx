@@ -4,8 +4,15 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
+import { View, StyleSheet } from 'react-native';
+import { AdMobBanner, TestIds } from '@react-native-admob/admob';
+import { StatusBar } from 'expo-status-bar';
 
 SplashScreen.preventAutoHideAsync();
+
+const BANNER_AD_UNIT_ID = __DEV__
+  ? TestIds.BANNER
+  : 'ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY';
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({});
@@ -20,7 +27,8 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <GestureHandlerRootView style={{ flex: 1 }}>
+      <GestureHandlerRootView style={styles.container}>
+        <StatusBar style="dark" />
         <Tabs
           screenOptions={{
             headerShown: false,
@@ -57,6 +65,9 @@ export default function RootLayout() {
             }}
           />
         </Tabs>
+        <View style={styles.adContainer}>
+          <AdMobBanner adUnitID={BANNER_AD_UNIT_ID} testAdMode={__DEV__} size="banner" />
+        </View>
       </GestureHandlerRootView>
     </SafeAreaProvider>
   );
@@ -65,3 +76,14 @@ export default function RootLayout() {
 function TabIcon({ name, color }: { name: string; color: string }) {
   return <React.Text>{name}</React.Text>;
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  adContainer: {
+    alignItems: 'center',
+    paddingVertical: 4,
+    backgroundColor: '#fafaf9',
+  },
+});
